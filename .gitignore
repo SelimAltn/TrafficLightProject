@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Model weights
+*.pt
+*.onnx
+*.engine
+
+# Datasets (large, not tracked)
+dataset/
+datasets/
+dataset_new1/
+dataset_new2/
+dataset_online/
+dataset_deneyap_aug/
+dataset_deneyap_manual/
+deneyap_images/
+deneyap_images_raw/
+
+# Training outputs
+runs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

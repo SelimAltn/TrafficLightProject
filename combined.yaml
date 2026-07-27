@@ -1,0 +1,13 @@
+train:
+  - E:/TrafficLightProject/dataset_online/train/images
+  - E:/TrafficLightProject/dataset_new1/train/images
+  - E:/TrafficLightProject/dataset_new2/train/images
+  - E:/TrafficLightProject/dataset_deneyap_aug/train/images
+
+val:
+  - E:/TrafficLightProject/dataset_online/valid/images
+  - E:/TrafficLightProject/dataset_new1/valid/images
+  - E:/TrafficLightProject/dataset_new2/valid/images
+
+nc: 1
+names: ['Person']
