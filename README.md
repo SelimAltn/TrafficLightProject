@@ -20,6 +20,8 @@ insan/oyuncak figür tespiti yapan bir bilgisayarlı görü projesi. Akıllı tr
 | `live_person_detection.py` | Kamera akışı üzerinde YOLO modeliyle canlı kişi tespiti yapar |
 | `label_images.py` | Ham görselleri açıp fare ile kutu çizerek YOLO formatında etiket üretir |
 | `augment_dataset.py` | Etiketlenmiş veri setine çevirme, döndürme, parlaklık/kontrast gibi augmentation uygular |
+| `augment_classification.py` | Trafik ışığı sınıflandırma veri setini (green/off/red/yellow) train/val/test olarak böler ve augmentation uygular |
+| `live_combined_test.py` | Kamera akışında hem yaya tespiti hem de seçilen bölgedeki trafik ışığının rengini sınıflandırarak canlı test yapar |
 | `combined.yaml` | Birden fazla veri setini tek eğitim/doğrulama konfigürasyonunda birleştirir |
 
 > Not: `color_detection.py`, `pedestrian_detection.py`, `roi_selector.py` şu an

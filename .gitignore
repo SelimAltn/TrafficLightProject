@@ -20,6 +20,8 @@ dataset_deneyap_aug/
 dataset_deneyap_manual/
 deneyap_images/
 deneyap_images_raw/
+traffic_light_dataset/
+traffic_light_dataset_aug/
 
 # Training outputs
 runs/
