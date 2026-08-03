@@ -8,8 +8,8 @@
 // ==================================================
 // Wi-Fi
 // ==================================================
-const char* ssid = "YOUR_WIFI_SSID";
-const char* password = "YOUR_WIFI_PASSWORD";
+const char* ssid = "GALAXY35";
+const char* password = "12345678";
 
 // app_httpd.cpp içinde tanımlı
 void startCameraServer();
@@ -25,15 +25,15 @@ void setupLedFlash();
 //
 // D12/D13/D14 sorununu önlemek için doğrudan GPIO numaraları kullanılıyor
 // ==================================================
-#define RED_PIN    13
+#define RED_PIN    14
 #define YELLOW_PIN 12
-#define GREEN_PIN  14
+#define GREEN_PIN  13
 
 // ==================================================
 // Simülasyon süreleri
 // ==================================================
 const unsigned long NORMAL_GREEN_TIME = 10000; // Yeşil 10 saniye
-const unsigned long MIN_GREEN_TIME    = 4000;  // Yayadan önce minimum yeşil süresi
+const unsigned long MIN_GREEN_TIME    = 3000;  // Yayadan önce minimum yeşil süresi
 const unsigned long YELLOW_TIME       = 2000;  // Sarı 2 saniye
 const unsigned long RED_TIME          = 7000;  // Kırmızı 7 saniye
 
@@ -139,16 +139,16 @@ void updateTrafficLight() {
 
       // Yaya talebi yok ve normal yeşil süresi doldu
       else if (elapsedTime >= NORMAL_GREEN_TIME) {
-        setTrafficState(STATE_YELLOW);
-      }
+  setTrafficState(STATE_YELLOW);
+}
 
       break;
 
     case STATE_YELLOW:
 
-      if (elapsedTime >= YELLOW_TIME) {
-        setTrafficState(STATE_RED);
-      }
+     if (elapsedTime >= YELLOW_TIME) {
+  setTrafficState(STATE_RED);
+}
 
       break;
 

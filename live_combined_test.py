@@ -7,7 +7,7 @@ import numpy as np
 from ultralytics import YOLO
 
 
-ESP32_IP = "172.20.10.3"
+ESP32_IP = "10.60.215.226"
 
 STREAM_URL = f"http://{ESP32_IP}:81/stream"
 STATUS_URL = f"http://{ESP32_IP}:82/status"
@@ -24,10 +24,10 @@ LIGHT_MODEL_PATH = (
     r"\traffic_light_classifier\weights\best.pt"
 )
 
-PERSON_CONFIDENCE = 0.55
+PERSON_CONFIDENCE = 0.40
 
 # Nesnenin 5 ardışık karede görülmesi gerekir
-PERSON_CONFIRM_FRAMES = 5
+PERSON_CONFIRM_FRAMES = 3
 
 # Yeni talebe izin vermek için nesnenin 10 kare kaybolması gerekir
 PERSON_CLEAR_FRAMES = 10
