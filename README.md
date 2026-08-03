@@ -4,6 +4,41 @@ Deneyap kart üzerindeki ESP32 kamerasından gelen canlı görüntü akışında
 insan/oyuncak figür tespiti yapan bir bilgisayarlı görü projesi. Akıllı trafik
 ışığı senaryosu için yaya (kişi) tespitini test etmek amacıyla geliştirilmiştir.
 
+
+
+<h2 align="center">Project Screenshots</h2>
+
+<h3 align="center">System Setup</h3>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/2356ccc0-f8f5-4b63-9d39-028eb0b53cb5"
+    alt="Smart Traffic Light System Setup"
+    width="950"
+  />
+</p>
+
+<p align="center">
+  <i>Physical setup of the ESP32 camera, traffic light module, pedestrian waiting area and road simulation.</i>
+</p>
+
+<br>
+
+<h3 align="center">Live Detection Result</h3>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/0a8ce7fa-b190-4a13-9cd0-a49a5801d5e9"
+    alt="Real-Time Traffic Light and Pedestrian Detection"
+    width="950"
+  />
+</p>
+
+<p align="center">
+  <i>Real-time pedestrian detection, traffic light classification and ESP32 control result.</i>
+</p>
+
+<br>
 ## Özellikler
 
 - ESP32/Deneyap kameradan MJPEG akışını okuma ve gerçek zamanlı gösterme
@@ -140,3 +175,37 @@ değişkeninden güncelleyin.
 Veri seti klasörleri (`dataset*`, `datasets/`, `deneyap_images*`), eğitim
 çıktıları (`runs/`) ve model ağırlık dosyaları (`*.pt`) boyut nedeniyle bu
 depoya dahil edilmemiştir (`.gitignore` içinde hariç tutulmuştur).
+
+<h2 align="center">Additional Project Images</h2>
+
+<h3 align="center">Physical Prototype</h3>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/21643539-e4ba-4413-9b79-d9722426d471"
+    alt="Physical prototype of the smart traffic light system"
+    width="650"
+  />
+</p>
+
+<p align="center">
+  <i>Physical prototype containing the road model, pedestrian figure, traffic light module, ESP32 board and camera.</i>
+</p>
+
+<br>
+
+<h3 align="center">Pedestrian Detection Test</h3>
+
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/112c8945-3fae-4c38-822d-bdf14cd91173"
+    alt="YOLO pedestrian detection test"
+    width="900"
+  />
+</p>
+
+<p align="center">
+  <i>Example result showing the trained YOLO model detecting the toy pedestrian with a bounding box and confidence score.</i>
+</p>
+
+<br>
