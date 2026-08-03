@@ -4,7 +4,13 @@ Deneyap kart üzerindeki ESP32 kamerasından gelen canlı görüntü akışında
 insan/oyuncak figür tespiti yapan bir bilgisayarlı görü projesi. Akıllı trafik
 ışığı senaryosu için yaya (kişi) tespitini test etmek amacıyla geliştirilmiştir.
 
+## Proje Senaryosu ve Amacı
 
+Bu projede kamera, trafik ışığını ve yaya bekleme alanını gerçek zamanlı olarak izler. YOLO modelleri kullanılarak yaya figürü tespit edilir ve trafik ışığının kırmızı, sarı, yeşil veya kapalı durumu belirlenir.
+
+Tasarlanan senaryoda yaya algılandığında ve trafik ışığının yeşil olduğu doğrulandığında, Python uygulaması ESP32 kartına REST API üzerinden `/pedestrian` isteği gönderir. ESP32, yeşil ışığın minimum süresini tamamladıktan sonra ışığı sarıya, ardından kırmızıya geçirerek yayaya güvenli geçiş süresi sağlar. Süre tamamlandığında sistem yeniden normal trafik döngüsüne döner.
+
+Projenin amacı, yalnızca yaya bulunduğunda trafik akışına müdahale eden düşük maliyetli bir akıllı trafik ışığı prototipi geliştirmektir. Böylece gereksiz bekleme sürelerinin azaltılması, yaya güvenliğinin artırılması ve görüntü işleme ile gömülü sistemlerin birlikte kullanımının gösterilmesi hedeflenmiştir.
 
 <h2 align="center">Project Screenshots</h2>
 
