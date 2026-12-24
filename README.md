@@ -1,217 +1,89 @@
-# Traffic Light Project
+# Smart Traffic Light
 
-Deneyap kart üzerindeki ESP32 kamerasından gelen canlı görüntü akışında YOLO ile
-insan/oyuncak figür tespiti yapan bir bilgisayarlı görü projesi. Akıllı trafik
-ışığı senaryosu için yaya (kişi) tespitini test etmek amacıyla geliştirilmiştir.
+English | [Türkçe](README.tr.md)
 
-## Proje Senaryosu ve Amacı
-
-Bu projede kamera, trafik ışığını ve yaya bekleme alanını gerçek zamanlı olarak izler. YOLO modelleri kullanılarak yaya figürü tespit edilir ve trafik ışığının kırmızı, sarı, yeşil veya kapalı durumu belirlenir.
-
-Tasarlanan senaryoda yaya algılandığında ve trafik ışığının yeşil olduğu doğrulandığında, Python uygulaması ESP32 kartına REST API üzerinden `/pedestrian` isteği gönderir. ESP32, yeşil ışığın minimum süresini tamamladıktan sonra ışığı sarıya, ardından kırmızıya geçirerek yayaya güvenli geçiş süresi sağlar. Süre tamamlandığında sistem yeniden normal trafik döngüsüne döner.
-
-Projenin amacı, yalnızca yaya bulunduğunda trafik akışına müdahale eden düşük maliyetli bir akıllı trafik ışığı prototipi geliştirmektir. Böylece gereksiz bekleme sürelerinin azaltılması, yaya güvenliğinin artırılması ve görüntü işleme ile gömülü sistemlerin birlikte kullanımının gösterilmesi hedeflenmiştir.
-
-<h2 align="center">Project Screenshots</h2>
-
-<h3 align="center">System Setup</h3>
+A low-cost traffic light prototype that stops the cars only when someone is waiting to cross. An ESP32 camera streams live video, two YOLO models watch the pedestrian area and the light, and the board changes the signal on request.
 
 <p align="center">
-  <img
-    src="https://github.com/user-attachments/assets/2356ccc0-f8f5-4b63-9d39-028eb0b53cb5"
-    alt="Smart Traffic Light System Setup"
-    width="950"
-  />
+  <img src="https://github.com/user-attachments/assets/2356ccc0-f8f5-4b63-9d39-028eb0b53cb5" alt="Setup with the ESP32 camera, traffic light module, crosswalk and toy cars, each part labelled" width="850" />
 </p>
+
+## How it works
+
+1. The ESP32 camera on a Deneyap board sends an MJPEG stream over the local network.
+2. One YOLO model detects the pedestrian, here a toy figure. A second model classifies the light as red, yellow, green or off.
+3. When a pedestrian is found and the light is confirmed green, the Python app sends a `/pedestrian` request to the ESP32 over its REST API.
+4. The ESP32 finishes the minimum green time, switches to yellow and then red, and holds red long enough to cross.
+5. The light then returns to its normal cycle.
 
 <p align="center">
-  <i>Physical setup of the ESP32 camera, traffic light module, pedestrian waiting area and road simulation.</i>
+  <img src="https://github.com/user-attachments/assets/0a8ce7fa-b190-4a13-9cd0-a49a5801d5e9" alt="Live view with boxes around the traffic light and the pedestrian, next to the request log" width="850" />
 </p>
 
-<br>
+## Features
 
-<h3 align="center">Live Detection Result</h3>
+- Reads and shows the ESP32 camera stream in real time
+- Detects objects with [Ultralytics YOLO](https://github.com/ultralytics/ultralytics)
+- Includes a labelling tool for building your own dataset by drawing boxes with the mouse
+- Augments images with Albumentations
+- Combines several datasets in one training configuration
 
-<p align="center">
-  <img
-    src="https://github.com/user-attachments/assets/0a8ce7fa-b190-4a13-9cd0-a49a5801d5e9"
-    alt="Real-Time Traffic Light and Pedestrian Detection"
-    width="950"
-  />
-</p>
+## Files
 
-<p align="center">
-  <i>Real-time pedestrian detection, traffic light classification and ESP32 control result.</i>
-</p>
-
-<br>
-## Özellikler
-
-- ESP32/Deneyap kameradan MJPEG akışını okuma ve gerçek zamanlı gösterme
-- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) ile nesne tespiti
-- Kendi veri setini oluşturmak için manuel etiketleme aracı (ROI seçici)
-- Albumentations ile veri artırma (augmentation) betiği
-- Birden fazla veri setini tek bir eğitim konfigürasyonunda birleştirme
-
-## Dosyalar
-
-| Dosya | Açıklama |
+| File | What it does |
 | --- | --- |
-| `camera_test.py` | ESP32 kamera akışına bağlanıp görüntüyü ekranda test eder |
-| `live_person_detection.py` | Kamera akışı üzerinde YOLO modeliyle canlı kişi tespiti yapar |
-| `label_images.py` | Ham görselleri açıp fare ile kutu çizerek YOLO formatında etiket üretir |
-| `augment_dataset.py` | Etiketlenmiş veri setine çevirme, döndürme, parlaklık/kontrast gibi augmentation uygular |
-| `augment_classification.py` | Trafik ışığı sınıflandırma veri setini (green/off/red/yellow) train/val/test olarak böler ve augmentation uygular |
-| `live_combined_test.py` | Kamera akışında hem yaya tespiti hem de seçilen bölgedeki trafik ışığının rengini sınıflandırarak canlı test yapar |
-| `combined.yaml` | Birden fazla veri setini tek eğitim/doğrulama konfigürasyonunda birleştirir |
+| `live_combined_test.py` | Main script: detects pedestrians and classifies the light in the selected area, live |
+| `live_person_detection.py` | Detects people only, live |
+| `camera_test.py` | Connects to the camera and shows the stream |
+| `label_images.py` | Opens raw images and saves the boxes you draw in YOLO format |
+| `augment_dataset.py` | Flips, rotates and changes the brightness and contrast of labelled images |
+| `augment_classification.py` | Splits the light color dataset into train, validation and test sets and augments it |
+| `combined.yaml` | Joins several datasets in one training and validation setup |
+| `CameraWebServer/` | ESP32 board code: camera stream, light timing and the REST API |
 
-> Not: `color_detection.py`, `pedestrian_detection.py`, `roi_selector.py` şu an
-> boş dosyalardır (planlanan/ileride doldurulacak modüller).
+`color_detection.py`, `pedestrian_detection.py` and `roi_selector.py` are empty placeholders for planned modules.
 
-## Kurulum (Yeni Bir Bilgisayarda Projeyi Çalıştırma)
+## Setup
 
-Bu adımlar, projeyi ilk defa başka bir bilgisayarda (örneğin arkadaşının
-bilgisayarında) çalıştırmak için gereken her şeyi anlatır. Windows +
-PowerShell için yazılmıştır.
+You need Python 3.10 or newer. The commands below are for Windows PowerShell.
 
-**1) Repoyu indir (clone et)**
-
-```bash
+```powershell
 git clone https://github.com/SelimAltn/TrafficLightProject.git
 cd TrafficLightProject
-```
-
-**2) Python'un kurulu olduğundan emin ol**
-
-Python 3.10 veya üzeri gerekir. Kurulu değilse [python.org](https://www.python.org/downloads/)
-adresinden indirip kurun. Kurulumda "Add Python to PATH" kutucuğunu
-işaretlemeyi unutmayın.
-
-**3) Sanal ortam (venv) oluştur**
-
-Proje kodunun kullandığı `.venv` klasörü de repoya dahil değildir, bu yüzden
-her yeni bilgisayarda bir kere oluşturulması gerekir:
-
-```bash
 python -m venv .venv
-```
-
-**4) Sanal ortamı aktive et**
-
-PowerShell'de:
-
-```bash
 .\.venv\Scripts\Activate.ps1
+pip install ultralytics opencv-python numpy albumentations
 ```
 
-("Activate.ps1 çalıştırılamıyor" gibi bir hata alırsan, PowerShell'i yönetici
-olarak açıp bir kere şunu çalıştır: `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`)
+If PowerShell blocks the activation script, run `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` once and try again.
 
-**5) Gerekli kütüphaneleri kur**
-
-```bash
-.\.venv\Scripts\pip.exe install ultralytics opencv-python numpy albumentations
-```
-
-Bu işlem birkaç dakika sürebilir (özellikle `ultralytics` ile birlikte gelen
-PyTorch kütüphanesi büyüktür).
-
-**6) Model dosyalarını (weights) manuel olarak ekle**
-
-`runs/` klasörü (eğitilmiş model ağırlıkları - `*.pt` dosyaları) boyutu
-nedeniyle GitHub'a yüklenmemiştir. `live_combined_test.py` ve
-`live_person_detection.py` çalışması için şu dosyaların projede olması
-gerekir:
+The datasets and trained weights are not in this repository because of their size. To run the live scripts, train your own models and place the weights here:
 
 ```
 runs\person_deneyap_final\weights\best.pt
 runs\traffic_light_classifier\weights\best.pt
 ```
 
-Bu dosyaları USB, Google Drive/WeTransfer vb. bir yolla ayrıca gönder ve
-yukarıdaki klasör yapısına göre projenin içine kopyala.
+The camera can get a new IP address each time it joins a network. Read the current one from the board's Serial Monitor and set it in `ESP32_IP` at the top of the script you want to run.
 
-**7) ESP32 kameranın IP adresini güncelle**
+## Usage
 
-Kamera her ağa bağlandığında farklı bir IP alabilir. Kullanmak istediğin
-dosyanın (örn. `live_combined_test.py`) başındaki `ESP32_IP` değişkenini
-Deneyap kartın Serial Monitor çıktısında görünen gerçek IP adresiyle
-değiştir.
-
-## Kullanım
-
-Sanal ortamı aktive ettikten sonra (adım 4), betikleri şu şekilde çalıştırabilirsin:
-
-```bash
-.\.venv\Scripts\python.exe live_combined_test.py
+```powershell
+python camera_test.py              # check the camera connection
+python live_combined_test.py       # run the full system
+python live_person_detection.py    # run person detection only
+python label_images.py             # label raw images
+python augment_dataset.py          # augment the labelled dataset
 ```
 
-Bu, yaya tespiti + trafik ışığı renk sınıflandırmasını birlikte çalıştıran
-ana canlı test betiğidir. Diğer betikler için: 
-
-**Kamera bağlantısını test et:**
-
-```bash
-.\.venv\Scripts\python.exe camera_test.py
-```
-
-**Ham görselleri etiketle:**
-
-```bash
-.\.venv\Scripts\python.exe label_images.py
-```
-
-**Veri setine augmentation uygula:**
-
-```bash
-.\.venv\Scripts\python.exe augment_dataset.py
-```
-
-**Canlı kişi tespiti çalıştır:**
-
-```bash
-.\.venv\Scripts\python.exe live_person_detection.py
-```
-
-ESP32 kameranın IP adresini kendi ağınıza göre ilgili dosyalardaki `ESP32_IP`
-değişkeninden güncelleyin.
-
-## Veri setleri ve model ağırlıkları
-
-Veri seti klasörleri (`dataset*`, `datasets/`, `deneyap_images*`), eğitim
-çıktıları (`runs/`) ve model ağırlık dosyaları (`*.pt`) boyut nedeniyle bu
-depoya dahil edilmemiştir (`.gitignore` içinde hariç tutulmuştur).
-
-<h2 align="center">Additional Project Images</h2>
-
-<h3 align="center">Physical Prototype</h3>
+## More images
 
 <p align="center">
-  <img
-    src="https://github.com/user-attachments/assets/21643539-e4ba-4413-9b79-d9722426d471"
-    alt="Physical prototype of the smart traffic light system"
-    width="650"
-  />
+  <img src="https://github.com/user-attachments/assets/21643539-e4ba-4413-9b79-d9722426d471" alt="Physical prototype with the road model, pedestrian figure, traffic light, ESP32 board and camera" width="500" />
 </p>
+<p align="center"><i>The physical prototype</i></p>
 
 <p align="center">
-  <i>Physical prototype containing the road model, pedestrian figure, traffic light module, ESP32 board and camera.</i>
+  <img src="https://github.com/user-attachments/assets/112c8945-3fae-4c38-822d-bdf14cd91173" alt="Toy pedestrian detected by the YOLO model, with a box and a confidence score" width="700" />
 </p>
-
-<br>
-
-<h3 align="center">Pedestrian Detection Test</h3>
-
-<p align="center">
-  <img
-    src="https://github.com/user-attachments/assets/112c8945-3fae-4c38-822d-bdf14cd91173"
-    alt="YOLO pedestrian detection test"
-    width="900"
-  />
-</p>
-
-<p align="center">
-  <i>Example result showing the trained YOLO model detecting the toy pedestrian with a bounding box and confidence score.</i>
-</p>
-
-<br>
+<p align="center"><i>A pedestrian detection test</i></p>
